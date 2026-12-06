@@ -1,0 +1,54 @@
+{
+  "path": "/tmp/demo-app",
+  "score": 95,
+  "grade": "A",
+  "files": 5,
+  "lines_of_code": 10,
+  "total_bytes": 124,
+  "languages": {
+    "Python": 1,
+    "Markdown": 1
+  },
+  "todo_count": 1,
+  "git": {
+    "is_repo": true,
+    "branch": "master",
+    "clean": true,
+    "staged": 0,
+    "modified": 0,
+    "untracked": 0,
+    "ahead": 0,
+    "behind": 0,
+    "total_commits": 1,
+    "commits_last_30d": 1,
+    "contributors": [
+      "1\tDemo <demo@example.com>"
+    ],
+    "last_commit": "2026-12-06T12:02:42+00:00"
+  },
+  "findings": [
+    {
+      "category": "git",
+      "severity": "warning",
+      "message": "1 stale branch(es) (no commit in 90+ days): old-experiment",
+      "detail": "Delete merged branches with `git branch -d <name>`."
+    },
+    {
+      "category": "code",
+      "severity": "info",
+      "message": "1 TODO/FIXME markers in the code",
+      "detail": "Triage them into issues so they are not forgotten."
+    }
+  ],
+  "secrets": [],
+  "large_files": [],
+  "missing_docs": [],
+  "stale_branches": [
+    {
+      "name": "old-experiment",
+      "last_commit": "2020-01-01 00:00:00 +0000",
+      "age_days": "2531",
+      "sha": "023f81c"
+    }
+  ]
+}
