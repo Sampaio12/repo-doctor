@@ -100,7 +100,7 @@ def collect_git_info(path: Path) -> GitInfo:
     info.remote_url = (remote or "").strip()
 
     branches_raw = _run(
-        path, "branch", "--format=%(refname:short)%09%(committerdate:iso)%09%(objectname:short)"
+        path, "branch", "--format=%(refname:short)%09%(committerdate:unix)%09%(objectname:short)"
     )
     if branches_raw:
         now = datetime.now(timezone.utc)
@@ -111,7 +111,7 @@ def collect_git_info(path: Path) -> GitInfo:
             name, date_str, sha = parts
             age_days = ""
             try:
-                dt = datetime.fromisoformat(date_str.replace(" ", "T", 1))
+                dt = datetime.fromtimestamp(int(date_str), tz=timezone.utc)
                 age_days = str(max(0, (now - dt).days))
             except ValueError:
                 pass

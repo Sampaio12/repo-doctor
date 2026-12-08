@@ -21,7 +21,7 @@ def _git(path: Path, *args: str, env: dict | None = None) -> None:
 
 def _make_repo(files: dict[str, str]) -> Path:
     tmp = Path(tempfile.mkdtemp())
-    _git(tmp, "init", "-q")
+    _git(tmp, "init", "-q", "-b", "main")
     _git(tmp, "config", "user.email", "test@example.com")
     _git(tmp, "config", "user.name", "Tester")
     for name, content in files.items():
@@ -113,7 +113,7 @@ class TestAudit(unittest.TestCase):
         _git(repo, "commit", "--allow-empty", "-qm", "old work",
              "--date=2020-01-01T00:00:00",
              env={"GIT_COMMITTER_DATE": "2020-01-01T00:00:00"})
-        _git(repo, "checkout", "-q", "master")
+        _git(repo, "checkout", "-q", "main")
         result = audit(repo, stale_branch_days=90)
         self.assertEqual(len(result.stale_branches), 1)
         self.assertEqual(result.stale_branches[0]["name"], "old-feature")
