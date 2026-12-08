@@ -21,7 +21,7 @@ def _git(path: Path, *args: str, env: dict | None = None) -> None:
 
 def _make_repo(files: dict[str, str]) -> Path:
     tmp = Path(tempfile.mkdtemp())
-    _git(tmp, "init", "-q")
+    _git(tmp, "init", "-q", "-b", "main")
     _git(tmp, "config", "user.email", "test@example.com")
     _git(tmp, "config", "user.name", "Tester")
     for name, content in files.items():
